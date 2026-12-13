@@ -1,0 +1,12 @@
+project: savantenvs/MuseScore
+target: fuzz_gtp
+
+cmds:
+  - cmd: /mayhem/mayhem/bin/fuzz_gtp
+    libfuzzer: true
+    timeout: 3
+    max_length: 65536
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_gtp/testsuite
